@@ -138,4 +138,4 @@ You may use or modify it with proper credit.
 
 **Developed by:**  
 👨‍💻 **Aliyan Ali Ramday**  
-_OnCampus Aston – IYO BSc (Hons) Computer Science_
+_Aston University – IYO BSc (Hons) Computer Science_
