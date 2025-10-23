@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - City Centre Vehicle Garage</title>
+  <link rel="stylesheet" href="style1.css" />
+
+</head>
+<body class="admin-page">
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+      <div class="navbar-content">
+        <h1>City Centre Vehicle Garage</h1>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html">Book Online</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html" class="active">Admin</a></li>
+          <li><a href="mechanics.html">Mechanics</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main class="admin-page-bg fade-in visible">
+
+    <div class="admin-overlay"></div> <!-- Add this -->
+    <div class="section-box-bg">
+      <div id="mainContent"></div>
+    </div>
+  </main>
+  
+  <!-- Footer Section -->
+
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <p>📍 Aston Triangle<br>Birmingham, West Midlands<br>B4 7ET</p>
+        <p>📞 07440617767</p>
+        <p>📧 <a href="mailto:aliyanaliramday@gmail.com">aliyanaliramday@gmail.com</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html">Book Online</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html" class="active">Admin</a></li>
+          <li><a href="mechanics.html">Mechanics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Opening Hours</h4>
+        <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+        <p>Sun: Closed</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 City Centre Vehicle Garage. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /**************************************************
+     * Merged Admin Login & Dashboard Implementation *
+     **************************************************/
+    const mainContent = document.getElementById("mainContent");
+
+    // Render the admin login form.
+    function renderLoginForm() {
+      mainContent.innerHTML = `
+        <div class="login-container ">
+          <h2>Admin Login</h2>
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="username">Username:</label>
+              <input type="text" id="username" required />
+            </div>
+            <div class="form-group">
+              <label for="password">Password:</label>
+              <input type="password" id="password" required />
+            </div>
+            <button type="submit" class="btn">Login</button>
+          </form>
+          <div id="loginMsg" class="quote-box"></div>
+        </div>
+      `;
+      document.getElementById("adminLoginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const loginMsg = document.getElementById("loginMsg");
+        // Fixed admin credentials
+        if (username === "admin" && password === "garage123") {
+          localStorage.setItem("adminLoggedIn", "true");
+          renderDashboard();
+        } else {
+          loginMsg.innerHTML = "<p style='color:red;'>Invalid credentials. Please try again.</p>";
+        }
+      });
+    }
+
+    // Render the admin dashboard.
+    function renderDashboard() {
+      mainContent.innerHTML = `
+        <div class="dashboard-container">
+          <div class="dashboard-header">
+            <h2>Admin Dashboard</h2>
+            <button class="btn logout-btn" onclick="logoutAdmin()">Logout</button>
+          </div>
+
+          <!-- Customer Inquiries Section -->
+          <div class="dashboard-section">
+            <h3>Customer Inquiries</h3>
+            <div class="dashboard-actions">
+              <button class="btn" onclick="clearInquiries()">Clear All Inquiries</button>
+            </div>
+            <div id="inquiriesBox" class="card"></div>
+          </div>
+
+          <!-- Appointments Section -->
+          <div class="dashboard-section">
+            <h3>Appointments</h3>
+            <p class="note">*Appointments follow a one-slot-per-hour rule and are assigned logically to mechanic teams.*</p>
+            <div class="dashboard-actions">
+              <button class="btn" onclick="clearAppointments()">Clear All Appointments</button>
+            </div>
+            <div id="appointmentsBox" class="card"></div>
+          </div>
+
+          <!-- Mechanic Unavailability Section -->
+          <div class="dashboard-section">
+            <h3>Mechanic Unavailability</h3>
+            <p class="note">This section shows the times booked by mechanics along with who posted them.</p>
+            <div id="mechanicUnavailBox" class="card"></div>
+          </div>
+        </div>
+      `;
+      loadInquiries();
+      loadAppointments();
+      loadMechanicUnavailability();
+    }
+
+    // Logout admin.
+    function logoutAdmin() {
+      localStorage.removeItem("adminLoggedIn");
+      renderLoginForm();
+    }
+
+    /*****************************
+     * Customer Inquiries Logic  *
+     *****************************/
+    function loadInquiries() {
+      const inquiries = JSON.parse(localStorage.getItem("contacts") || "[]");
+      const container = document.getElementById("inquiriesBox");
+      if (inquiries.length === 0) {
+        container.innerHTML = "<p>No customer inquiries yet.</p>";
+        return;
+      }
+      container.innerHTML = inquiries.map(c => `
+        <div style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+          <strong>Name:</strong> ${c.name}<br>
+          <strong>Email:</strong> ${c.email}<br>
+          <strong>Message:</strong> ${c.message}
+        </div>
+      `).join('');
+    }
+
+    function clearInquiries() {
+      if (confirm("Are you sure you want to delete all inquiries?")) {
+        localStorage.removeItem("contacts");
+        loadInquiries();
+      }
+    }
+
+    /***************************
+     * Appointments Logic      *
+     ***************************/
+    function loadAppointments() {
+      const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+      const container = document.getElementById("appointmentsBox");
+      
+      if (appointments.length === 0) {
+        container.innerHTML = "<p>No appointments booked yet.</p>";
+        return;
+      }
+    
+      // Group appointments by date and time.
+      const grouped = {};
+      appointments.forEach(app => {
+        const key = `${app.date}|${app.time}`;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(app);
+      });
+    
+      let output = "";
+      for (const key in grouped) {
+        const [date, time] = key.split('|');
+        const bookings = grouped[key];
+        bookings.forEach((booking, index) => {
+          let assignedTeam = "";
+          if (index === 0) {
+            assignedTeam = "Mechanic 1 & Mechanic 2";
+          } else if (index === 1) {
+            assignedTeam = "Mechanic 3 & Mechanic 4";
+          } else {
+            assignedTeam = "Overbooked";
+          }
+          output += `
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+              <strong>Mechanic Team Assigned:</strong> ${assignedTeam}<br>
+              <strong>Registration:</strong> ${booking.registration}<br>
+              <strong>Vehicle:</strong> ${booking.vehicleType}<br>
+              <strong>Services:</strong> ${booking.services.join(", ")}<br>
+              <strong>Date:</strong> ${date} at ${time}
+            </div>
+          `;
+        });
+      }
+      container.innerHTML = output;
+    }
+
+    function clearAppointments() {
+      if (confirm("Are you sure you want to delete all appointments?")) {
+        localStorage.removeItem("appointments");
+        loadAppointments();
+      }
+    }
+
+    /****************************************************
+     * Mechanic Unavailability (Booked Times) Logic    *
+     ****************************************************/
+    function loadMechanicUnavailability() {
+      const mechanicBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+      const container = document.getElementById("mechanicUnavailBox");
+      if (mechanicBookings.length === 0) {
+        container.innerHTML = "<p>No mechanic unavailability posted yet.</p>";
+        return;
+      }
+      let output = "";
+      mechanicBookings.forEach((booking, index) => {
+        output += `
+          <div style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+            <strong>Mechanic:</strong> ${booking.mechanic}<br>
+            <strong>Date:</strong> ${booking.date}<br>
+            <strong>Time Slot:</strong> ${booking.time}
+            <br>
+            <button class="btn" onclick="deleteMechanicBooking(${index})">Delete</button>
+          </div>
+        `;
+      });
+      container.innerHTML = output;
+    }
+
+    // Delete mechanic booking by index
+    function deleteMechanicBooking(index) {
+      let allBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+      // Remove the booking at given index.
+      allBookings.splice(index, 1);
+      localStorage.setItem("mechanicBookings", JSON.stringify(allBookings));
+      loadMechanicUnavailability();
+    }
+
+    /**********************
+     * Initialize Content *
+     **********************/
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("adminLoggedIn") === "true") {
+        renderDashboard();
+      } else {
+        renderLoginForm();
+      }
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const fadeElements = document.querySelectorAll(".fade-slide");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.1 });
+  
+      fadeElements.forEach(el => observer.observe(el));
+    });
+  </script>
+  
+</body>
+</html>

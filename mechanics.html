@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mechanics Dashboard - City Centre Vehicle Garage</title>
+  <link rel="stylesheet" href="style1.css" />
+  
+</head>
+<body class="mechanic-page-bg fade-in visible">
+  <div class="admin-overlay"></div>
+
+  <!-- Header Section -->
+  <header>
+    <nav class="navbar">
+      <div class="navbar-content">
+        
+        <h1>City Centre Vehicle Garage</h1>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html">Book Online</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="mechanics.html" class="active">Mechanics</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+  </header>
+  <!-- Main Content -->
+  <main id="mainContent" class="section-box-bg">
+
+    <!-- Mechanic login form or dashboard will be rendered here via JS -->
+  </main>
+
+  <!-- Footer Section -->
+  
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <p>📍 Aston Triangle<br>Birmingham, West Midlands<br>B4 7ET</p>
+        <p>📞 07440617767</p>
+        <p>📧 <a href="mailto:aliyanaliramday@gmail.com">aliyanaliramday@gmail.com</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="booking.html">Book Online</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="mechanics.html">Mechanics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Opening Hours</h4>
+        <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+        <p>Sun: Closed</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 City Centre Vehicle Garage. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Mechanics Dashboard -->
+  <script>
+    /********************
+     * Mechanics Module *
+     ********************/
+    const mainContent = document.getElementById("mainContent");
+
+    // Sample credentials for mechanics
+    const mechanicsCredentials = {
+      "mechanic1": "pass1",
+      "mechanic2": "pass2",
+      "mechanic3": "pass3",
+      "mechanic4": "pass4"
+    };
+
+    let loggedMechanic = localStorage.getItem("mechanicLoggedIn");
+
+    // Render login form if not logged in
+    function renderLoginForm() {
+      mainContent.innerHTML = `<br><br>
+        <div class="login-container">
+          <h2>Mechanic Login</h2>
+          <form id="mechanicLoginForm">
+            <div class="mechanic-form-group">
+              <label for="mechanicUsername">Username:</label>
+              <input type="text" id="mechanicUsername" required />
+            </div>
+            <div class="mechanic-form-group">
+              <label for="mechanicPassword">Password:</label>
+              <input type="password" id="mechanicPassword" required />
+            </div><br><br>
+            <button type="submit" class="btn">Login</button>
+          </form>
+          <div id="loginMsg" class="quote-box"></div>
+        </div><br><br><br><br>
+      `;
+
+      document.getElementById("mechanicLoginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const username = document.getElementById("mechanicUsername").value.trim();
+        const password = document.getElementById("mechanicPassword").value.trim();
+        const loginMsg = document.getElementById("loginMsg");
+
+        if (mechanicsCredentials[username] && mechanicsCredentials[username] === password) {
+          localStorage.setItem("mechanicLoggedIn", username);
+          loggedMechanic = username;
+          renderDashboard();
+        } else {
+          loginMsg.innerHTML = `<p style="color:red;">Invalid credentials. Please try again.</p>`;
+        }
+      });
+    }
+
+    // Dashboard: Logout
+    function logoutMechanic() {
+      localStorage.removeItem("mechanicLoggedIn");
+      loggedMechanic = null;
+      renderLoginForm();
+    }
+
+    // Render appointment items for the mechanic
+    function renderAppointments() {
+      const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+      const mechanicBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+
+      if (appointments.length === 0) {
+        return "<p>No customer appointments available.</p>";
+      }
+
+      // Group appointments by date/time
+      const grouped = {};
+      appointments.forEach(app => {
+        const key = `${app.date}|${app.time}`;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(app);
+      });
+
+      let output = "";
+      for (const key in grouped) {
+        const [date, time] = key.split('|');
+        const bookings = grouped[key];
+
+        // Check how many mechanics are unavailable for that slot
+        const mechUnavailable = new Set();
+        mechanicBookings.forEach(b => {
+          if (b.date === date && b.time === time) {
+            mechUnavailable.add(b.mechanic);
+          }
+        });
+        const numUnavailable = mechUnavailable.size;
+        // Calculate available teams
+        const availableTeams = Math.floor((4 - numUnavailable) / 2);
+
+        if (availableTeams >= 2) {
+          // Team1 => (mechanic1 or mechanic2) ; Team2 => (mechanic3 or mechanic4)
+          bookings.forEach((booking, index) => {
+            let assignedTeam = (index === 0) ? "team1" : (index === 1 ? "team2" : "");
+            if (assignedTeam) {
+              if ((assignedTeam === "team1" && (loggedMechanic === "mechanic1" || loggedMechanic === "mechanic2")) ||
+                  (assignedTeam === "team2" && (loggedMechanic === "mechanic3" || loggedMechanic === "mechanic4"))) {
+                output += `
+                  <div style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                    <strong>Date:</strong> ${date} at ${time}<br>
+                    <strong>Registration:</strong> ${booking.registration}<br>
+                    <strong>Vehicle Type:</strong> ${booking.vehicleType}<br>
+                    <strong>Services:</strong> ${booking.services.join(", ")}
+                  </div>
+                `;
+              }
+            }
+          });
+        }
+        else if (availableTeams === 1) {
+          let availableTeam = "";
+          if (mechUnavailable.has("mechanic1") || mechUnavailable.has("mechanic2")) {
+            availableTeam = "team2";
+          } else if (mechUnavailable.has("mechanic3") || mechUnavailable.has("mechanic4")) {
+            availableTeam = "team1";
+          }
+          bookings.forEach(booking => {
+            if ((availableTeam === "team1" && (loggedMechanic === "mechanic1" || loggedMechanic === "mechanic2")) ||
+                (availableTeam === "team2" && (loggedMechanic === "mechanic3" || loggedMechanic === "mechanic4"))) {
+              output += `
+                <div style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                  <strong>Date:</strong> ${date} at ${time}<br>
+                  <strong>Registration:</strong> ${booking.registration}<br>
+                  <strong>Vehicle Type:</strong> ${booking.vehicleType}<br>
+                  <strong>Services:</strong> ${booking.services.join(", ")}
+                </div>
+              `;
+            }
+          });
+        }
+      }
+      return output || "<p>No appointments assigned to your team.</p>";
+    }
+
+    // Render the mechanic's own booked times (unavailability)
+    function renderMechanicBookings() {
+      const allBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+      const myBookings = allBookings.filter(b => b.mechanic === loggedMechanic);
+      if (myBookings.length === 0) {
+        return "<p>You have not posted any booked times.</p>";
+      }
+
+      let output = "";
+      myBookings.forEach((b, index) => {
+        output += `
+          <div style="margin-bottom:10px; border-bottom:1px solid #ccc; padding-bottom:5px;">
+            <strong>Date:</strong> ${b.date}<br> 
+            <strong>Time Slot:</strong> ${b.time}
+            <br><button class="btn" onclick="deleteBooking(${index})">Delete</button>
+          </div>
+        `;
+      });
+      return output;
+    }
+
+    // Delete a single booked time by index
+    function deleteBooking(index) {
+      const allBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+      // Filter only my bookings first
+      const myBookings = allBookings.filter(b => b.mechanic === loggedMechanic);
+      if (index >= 0 && index < myBookings.length) {
+        // Remove from myBookings array
+        myBookings.splice(index, 1);
+
+        // Now rebuild the entire array: 
+        // keep those from other mechanics + my updated myBookings
+        const otherMechs = allBookings.filter(b => b.mechanic !== loggedMechanic);
+        const updated = otherMechs.concat(myBookings);
+        localStorage.setItem("mechanicBookings", JSON.stringify(updated));
+      }
+      // Re-render posted times
+      document.getElementById("bookingsSection").innerHTML = renderMechanicBookings();
+    }
+
+    function getAllTimeSlots() {
+      const slots = [];
+      for (let hour = 9; hour < 17; hour++) {
+        slots.push(`${hour}:00 - ${hour + 1}:00`);
+      }
+      return slots;
+    }
+
+    function updateMechanicTimeSlots() {
+      const mbTimeSelect = document.getElementById("mbTime");
+      mbTimeSelect.innerHTML = '<option value="">-- Select Time Slot --</option>';
+      const slots = getAllTimeSlots();
+      slots.forEach(slot => {
+        const option = document.createElement("option");
+        option.value = slot;
+        option.textContent = slot;
+        mbTimeSelect.appendChild(option);
+      });
+    }
+
+    // Render the mechanic's dashboard
+    function renderDashboard() {
+      mainContent.innerHTML = `
+        <div class="dashboard-container">
+          <div style="text-align: right; margin-bottom: 10px;">
+            <button class="btn" onclick="logoutMechanic()">Logout</button>
+          </div>
+          <h2>Welcome, ${loggedMechanic}</h2>
+          <section class="dashboard-section">
+            <h3>Your Appointments (Customer Bookings)</h3>
+            <div id="appointmentsSection" class="quote-box">
+              ${renderAppointments()}
+            </div>
+          </section>
+          <section class="dashboard-section">
+            <h3>Your Posted Booked Times</h3>
+            <div id="bookingsSection" class="quote-box">
+              ${renderMechanicBookings()}
+            </div>
+          </section>
+          <section class="dashboard-section">
+            <h3>Add a New Booked Time</h3>
+            <form id="mechanicBookingForm">
+              <div class="mechanic-form-group">
+                <label for="mbDate">Date:</label>
+                <input type="date" id="mbDate" required />
+              </div>
+              <div class="mechanic-form-group">
+                <label for="mbTime">Time Slot:</label>
+                <select id="mbTime" required>
+                  <option value="">-- Select Time Slot --</option>
+                </select>
+              </div>
+              <button type="submit" class="btn">Add Booked Time</button>
+            </form>
+            <div id="bookingMsg" class="quote-box"></div>
+          </section>
+        </div>
+      `;
+
+      updateMechanicTimeSlots();
+
+      // Add event for new booked time
+      document.getElementById("mechanicBookingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const mbDate = document.getElementById("mbDate").value;
+        const mbTime = document.getElementById("mbTime").value;
+        const bookingMsg = document.getElementById("bookingMsg");
+
+        if (!mbDate || !mbTime) {
+          bookingMsg.innerHTML = `<p style="color:red;">Please fill in both the date and select a time slot.</p>`;
+          return;
+        }
+
+        const allBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+        allBookings.push({
+          mechanic: loggedMechanic,
+          date: mbDate,
+          time: mbTime
+        });
+        localStorage.setItem("mechanicBookings", JSON.stringify(allBookings));
+        bookingMsg.innerHTML = `<p style="color:green;">Booked time added successfully.</p>`;
+        
+        // Refresh posted times
+        document.getElementById("bookingsSection").innerHTML = renderMechanicBookings();
+        this.reset();
+        updateMechanicTimeSlots();
+      });
+    }
+
+    // Initialization
+    if (loggedMechanic) {
+      renderDashboard();
+    } else {
+      renderLoginForm();
+    }
+  </script>
+</body>
+</html>

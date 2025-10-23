@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Your Service</title>
+  <!-- Main site CSS -->
+  <link rel="stylesheet" href="style1.css" />
+
+ 
+</head>
+<body class="booking-page">
+
+
+  <!-- Header Section -->
+  <header>
+    <nav class="navbar">
+      <div class="navbar-content">
+        <h1>City Centre Vehicle Garage</h1>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html" class="active">Book Online</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="mechanics.html">Mechanics</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- Booking Form Section -->
+  <main>
+    <section class="booking-page-bg fade-in">
+      <div class="section-box-bg">
+        <h2 class="section-heading">Book Your Service</h2>
+        <div class="booking-wrapper">
+  
+          <!-- LEFT INFO BOX -->
+          <div class="booking-info-box fade-in">
+            <h3>Why Book With Us?</h3>
+            <p>Book your service with confidence. We provide top-notch vehicle repairs, fast MOT testing, and guaranteed satisfaction. Our expert team is here to serve you!</p>
+            <p>✅ Certified Mechanics<br>
+               ✅ Transparent Pricing<br>
+               ✅ Convenient Slots<br>
+               ✅ Same-Day Repairs</p>
+            <p><strong>📍 Address:</strong> Aston Triangle, Birmingham B4 7ET</p>
+            <p><strong>📞 Phone:</strong> 07440617767</p>
+          </div>
+  
+          <!-- RIGHT FORM BOX -->
+          <div class="booking-form-box fade-in">
+            <form id="bookingForm">
+  
+              <!-- Car Registration -->
+              <div class="form-group">
+                <label for="registration">Car Registration Number:</label>
+                <div class="icon-field">
+                  <img src="img/LisencePlate.jpeg" alt="License Plate" class="icon" />
+                  <input type="text" id="registration" placeholder="e.g. ABC123" required />
+                </div>
+              </div>
+  
+              <!-- Vehicle Type -->
+              <div class="form-group">
+                <label for="vehicleType">Select Vehicle Type:</label>
+                <div class="icon-field">
+                  <select id="vehicleType" required>
+                    <option value="">-- Choose Vehicle --</option>
+                    <option value="suv">SUV</option>
+                    <option value="minibus">Minibus</option>
+                    <option value="convertible">Convertible</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+  
+              <!-- Services -->
+              <div class="form-group">
+                <label>Select Services:</label>
+                <div class="services-checkboxes">
+                  <label><input type="checkbox" name="service" value="minor" /> Minor Repair</label>
+                  <label><input type="checkbox" name="service" value="major" /> Major Repair</label>
+                  <label><input type="checkbox" name="service" value="general" /> General Service</label>
+                  <label><input type="checkbox" name="service" value="health" /> Health Check</label>
+                  <label><input type="checkbox" name="service" value="mot" id="motCheckbox" /> MOT Test</label>
+                </div>
+              </div>
+  
+              <!-- MOT Expiry -->
+              <div class="form-group" id="motExpiryContainer" style="display: none;">
+                <label for="motExpiry">Enter MOT Expiry Date:</label>
+                <div class="icon-field">
+                  <input type="date" id="motExpiry" />
+                </div>
+              </div>
+  
+              <!-- Booking Date -->
+              <div class="form-group">
+                <label for="bookingDate">Select Booking Date:</label>
+                <div class="icon-field">
+                  <img src="img/calender.png" alt="Calendar" class="icon" />
+                  <input type="date" id="bookingDate" required />
+                </div>
+                <small>Time slots will appear once you pick a date.</small>
+              </div>
+  
+              <!-- Time Slot -->
+              <div class="form-group">
+                <label for="timeSlot">Select Time Slot:</label>
+                <div class="icon-field">
+                  <img src="img/clock.png" alt="Clock" class="icon" />
+                  <select id="timeSlot" required>
+                    <option value="">-- Select Time Slot --</option>
+                  </select>
+                </div>
+              </div>
+  
+              <!-- Buttons -->
+              <div class="button-group">
+                <button type="button" id="checkPriceBtn">Check Price</button>
+                <button type="button" id="bookNowBtn">Book Now</button>
+              </div>
+            </form>
+  
+            <!-- Quote box -->
+            <div id="quoteResult" class="quote-box"></div>
+          </div> <!-- end form box -->
+  
+        </div> <!-- end booking-wrapper -->
+      </div> <!-- end section-box-bg -->
+    </section>
+  </main>
+  
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <p>📍 Aston Triangle<br/>Birmingham, West Midlands<br/>B4 7ET</p>
+        <p>📞 07440617767</p>
+        <p>📧 <a href="mailto:aliyanaliramday@gmail.com">aliyanaliramday@gmail.com</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html" class="active">Book Online</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="mechanics.html">Mechanics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Opening Hours</h4>
+        <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+        <p>Sun: Closed</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 City Centre Vehicle Garage. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Booking Script -->
+  <script>
+    // Minimum booking date set to today
+    const todayStr = new Date().toISOString().split("T")[0];
+    document.getElementById("bookingDate").setAttribute("min", todayStr);
+
+    // DOM references
+    const bookingDateInput = document.getElementById("bookingDate");
+    const timeSlotSelect = document.getElementById("timeSlot");
+    const motCheckbox = document.getElementById("motCheckbox");
+    const motExpiryContainer = document.getElementById("motExpiryContainer");
+    const motExpiryInput = document.getElementById("motExpiry");
+    const quoteResult = document.getElementById("quoteResult");
+
+    // Show/hide MOT expiry date input
+    motCheckbox.addEventListener("change", () => {
+      motExpiryContainer.style.display = motCheckbox.checked ? "block" : "none";
+      if (!motCheckbox.checked) motExpiryInput.value = "";
+    });
+
+    // Generate time slots from 9 AM to 5 PM
+    function getAllTimeSlots() {
+      const slots = [];
+      for (let hour = 9; hour < 17; hour++) {
+        slots.push(`${hour}:00 - ${hour + 1}:00`);
+      }
+      return slots;
+    }
+
+    // Update time slots based on existing appointments & mechanic unavailability
+    function updateAvailableSlots() {
+      const selectedDate = bookingDateInput.value;
+      const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+      const mechanicBookings = JSON.parse(localStorage.getItem("mechanicBookings") || "[]");
+
+      // Count appointments per slot
+      const appointmentCounts = {};
+      appointments.forEach(app => {
+        if (app.date === selectedDate) {
+          appointmentCounts[app.time] = (appointmentCounts[app.time] || 0) + 1;
+        }
+      });
+
+      // Count mechanic unavailability
+      const mechUnavailable = {};
+      mechanicBookings.forEach(b => {
+        if (b.date === selectedDate) {
+          if (!mechUnavailable[b.time]) {
+            mechUnavailable[b.time] = new Set();
+          }
+          mechUnavailable[b.time].add(b.mechanic);
+        }
+      });
+
+      timeSlotSelect.innerHTML = '<option value="">-- Select Time Slot --</option>';
+      getAllTimeSlots().forEach(slot => {
+        const currentAppointments = appointmentCounts[slot] || 0;
+        const numUnavailable = mechUnavailable[slot] ? mechUnavailable[slot].size : 0;
+        const availableTeams = Math.floor((4 - numUnavailable) / 2);
+        // Only add slot if appointments < availableTeams
+        if (currentAppointments < availableTeams) {
+          const option = document.createElement("option");
+          option.value = slot;
+          option.textContent = `${slot} (${availableTeams - currentAppointments} team${(availableTeams - currentAppointments) === 1 ? '' : 's'} available)`;
+          timeSlotSelect.appendChild(option);
+        }
+      });
+    }
+
+    // Re-calc time slots whenever booking date changes
+    bookingDateInput.addEventListener("change", updateAvailableSlots);
+    updateAvailableSlots(); // init
+
+    // Price calculation
+    function calculatePrice(selectedServices, vehicleType, bookingDate, motExpiry) {
+      const servicePrices = {
+        suv: { minor: 450, major: 1200, general: 200, health: 100 },
+        minibus: { minor: 550, major: 1500, general: 350, health: 150 },
+        convertible: { minor: 100, major: 800, general: 150, health: 50 },
+        other: { minor: 200, major: 1000, general: 150, health: 70 }
+      };
+
+      const serviceMap = {
+        minor: "Minor Repair",
+        major: "Major Repair",
+        general: "General Service",
+        health: "Health Check",
+        mot: "MOT Test"
+      };
+
+      let total = 0;
+      const breakdown = [];
+
+      for (let service of selectedServices) {
+        if (service === "mot") {
+          if (!motExpiry) {
+            throw new Error("Please enter MOT expiry date.");
+          }
+          const expiryDate = new Date(motExpiry);
+          const bookingD = new Date(bookingDate);
+          const diffDays = Math.ceil((expiryDate - bookingD) / (1000 * 60 * 60 * 24));
+          if (diffDays > 7) {
+            throw new Error("MOT can only be booked within 7 days of expiry.");
+          }
+          if (diffDays < 0) {
+            const surcharge = 40 * 0.3;
+            total += 40 + surcharge;
+            breakdown.push(`MOT Test – £40 + Late Fee (£${surcharge.toFixed(2)})`);
+          } else {
+            total += 40;
+            breakdown.push("MOT Test – £40.00");
+          }
+        } else {
+          const price = servicePrices[vehicleType][service];
+          breakdown.push(`${serviceMap[service]} – £${price}`);
+          total += price;
+        }
+      }
+
+      // Saturday surcharge
+      if (new Date(bookingDate).getDay() === 6) {
+        const satSurcharge = total * 0.5;
+        breakdown.push(`Saturday Surcharge – £${satSurcharge.toFixed(2)}`);
+        breakdown.push("Admin Fee – £50.00");
+        total += satSurcharge + 50;
+      }
+
+      const vat = total * 0.2;
+      const grandTotal = total + vat;
+      return { total, vat, breakdown, grandTotal };
+    }
+
+    // "Check Price" button
+    document.getElementById("checkPriceBtn").addEventListener("click", function() {
+      const reg = document.getElementById("registration").value.trim();
+      const vehicleType = document.getElementById("vehicleType").value;
+      const selectedServiceElements = document.querySelectorAll('input[name="service"]:checked');
+      const bookingDate = bookingDateInput.value;
+      const timeSlot = timeSlotSelect.value;
+      const motExpiry = motExpiryInput.value;
+      quoteResult.innerHTML = "";
+
+      if (!reg || !vehicleType || selectedServiceElements.length === 0 || !bookingDate || !timeSlot) {
+        quoteResult.innerHTML = "<p style='color:red;'>Please fill in all fields and select at least one service.</p>";
+        return;
+      }
+      const selectedServices = Array.from(selectedServiceElements).map(cb => cb.value);
+
+      let priceDetails;
+      try {
+        priceDetails = calculatePrice(selectedServices, vehicleType, bookingDate, motExpiry);
+      } catch (error) {
+        quoteResult.innerHTML = `<p style='color:red;'>${error.message}</p>`;
+        return;
+      }
+
+      let output = `
+        <p><strong>Registration:</strong> ${reg.toUpperCase()}</p>
+        <p><strong>Vehicle Type:</strong> ${vehicleType.charAt(0).toUpperCase() + vehicleType.slice(1)}</p>
+        <p><strong>Booking Date:</strong> ${bookingDate}</p>
+        <p><strong>Time Slot:</strong> ${timeSlot}</p>
+        <p><strong>Services Selected:</strong></p>
+        <ul>${priceDetails.breakdown.map(item => `<li>${item}</li>`).join('')}</ul>
+        <p><strong>Total (before VAT):</strong> £${(priceDetails.grandTotal - priceDetails.vat).toFixed(2)}</p>
+        <p><strong>VAT (20%):</strong> £${priceDetails.vat.toFixed(2)}</p>
+        <p><strong>Total Payable:</strong> £${priceDetails.grandTotal.toFixed(2)}</p>
+      `;
+      quoteResult.innerHTML = output;
+    });
+
+    // "Book Now" button
+    document.getElementById("bookNowBtn").addEventListener("click", function() {
+      const reg = document.getElementById("registration").value.trim();
+      const vehicleType = document.getElementById("vehicleType").value;
+      const selectedServiceElements = document.querySelectorAll('input[name="service"]:checked');
+      const bookingDate = bookingDateInput.value;
+      const timeSlot = timeSlotSelect.value;
+      const motExpiry = motExpiryInput.value;
+      quoteResult.innerHTML = "";
+
+      if (!reg || !vehicleType || selectedServiceElements.length === 0 || !bookingDate || !timeSlot) {
+        quoteResult.innerHTML = "<p style='color:red;'>Please fill in all fields and select at least one service.</p>";
+        return;
+      }
+      const selectedServices = Array.from(selectedServiceElements).map(cb => cb.value);
+
+      let priceDetails;
+      try {
+        priceDetails = calculatePrice(selectedServices, vehicleType, bookingDate, motExpiry);
+      } catch (error) {
+        quoteResult.innerHTML = `<p style='color:red;'>${error.message}</p>`;
+        return;
+      }
+
+      let output = `
+        <p><strong>Registration:</strong> ${reg.toUpperCase()}</p>
+        <p><strong>Vehicle Type:</strong> ${vehicleType.charAt(0).toUpperCase() + vehicleType.slice(1)}</p>
+        <p><strong>Booking Date:</strong> ${bookingDate}</p>
+        <p><strong>Time Slot:</strong> ${timeSlot}</p>
+        <p><strong>Services Selected:</strong></p>
+        <ul>${priceDetails.breakdown.map(item => `<li>${item}</li>`).join('')}</ul>
+        <p><strong>Total (before VAT):</strong> £${(priceDetails.grandTotal - priceDetails.vat).toFixed(2)}</p>
+        <p><strong>VAT (20%):</strong> £${priceDetails.vat.toFixed(2)}</p>
+        <p><strong>Total Payable:</strong> £${priceDetails.grandTotal.toFixed(2)}</p>
+      `;
+      quoteResult.innerHTML = output;
+
+      // Check if the time slot is available
+      const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+      const countThisSlot = appointments.filter(a => a.date === bookingDate && a.time === timeSlot).length;
+      if (countThisSlot >= 2) {
+        alert("❌ This time slot is now fully booked. Please choose another.");
+        updateAvailableSlots();
+        return;
+      }
+      // Save the new appointment
+      appointments.push({
+        registration: reg.toUpperCase(),
+        vehicleType,
+        services: selectedServices.map(s => s === "mot" ? "MOT Test" : s),
+        date: bookingDate,
+        time: timeSlot,
+        motExpiry: motExpiry || null
+      });
+      localStorage.setItem("appointments", JSON.stringify(appointments));
+      alert("✅ Booking confirmed! Your quote is displayed below.");
+      // Clear the form and re-update
+      document.getElementById("bookingForm").reset();
+      motExpiryContainer.style.display = "none";
+      updateAvailableSlots();
+    });
+  </script>
+  <script>
+    // Reveal elements with class 'fade-in' on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+  
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+      fadeElements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < windowHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    }
+  
+    // Run on scroll and load
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+  
+</body>
+</html>
